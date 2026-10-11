@@ -163,6 +163,12 @@
             layers = <0>;
         };
 
+        qwerty_function {
+            bindings = <&to 2>;
+            key-positions = <15 16>;
+            layers = <0>;
+        };
+
         onehand_dot {
             bindings = <&kp DOT>;
             key-positions = <29 32>;
