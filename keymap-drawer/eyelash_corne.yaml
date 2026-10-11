@@ -306,6 +306,9 @@ combos:
 - p: [16, 17]
   k: $$mdi:keyboard-tab$$
   l: [QWERTY]
+- p: [15, 16]
+  k: {t: '2', h: toggle}
+  l: [QWERTY]
 - p: [29, 32]
   k: {t: ., s: '>'}
   l: [One-handed]

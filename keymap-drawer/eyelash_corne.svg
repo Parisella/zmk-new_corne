@@ -624,6 +624,12 @@ rect.held, rect.combo.held {
 <rect rx="6" ry="6" x="210" y="74" width="28" height="26" class="combo"/>
 <use href="#mdi:keyboard-tab" xlink:href="#mdi:keyboard-tab" x="215" y="78" height="18" width="18.0" class="combo tap glyph mdi:keyboard-tab"/>
 </g>
+<g class="combo combopos-19">
+<rect rx="6" ry="6" x="154" y="74" width="28" height="26" class="combo"/>
+<a href="#x_x">
+<text x="168" y="87" class="combo tap layer-activator">2</text>
+</a><text x="168" y="98" class="combo hold">toggle</text>
+</g>
 </g>
 </g>
 <g transform="translate(40, 318)" class="layer-Numbers">
