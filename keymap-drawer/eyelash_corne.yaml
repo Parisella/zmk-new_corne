@@ -246,6 +246,15 @@ layers:
   - {t: '$$mdi:minus-circle-outline$$', type: none}
   - {t: '$$mdi:minus-circle-outline$$', type: none}
 combos:
+- p: [42, 47]
+  k: '&pc_swap'
+  l: [QWERTY, Numbers, '2', One-handed, Keypad]
+- p: [0, 13]
+  k: '&pc_desktop'
+  l: [QWERTY, Numbers, '2', One-handed, Keypad]
+- p: [12, 27]
+  k: '&pc_laptop'
+  l: [QWERTY, Numbers, '2', One-handed, Keypad]
 - p: [23, 24, 25]
   k: HOME
   l: [QWERTY, Numbers, '2']
