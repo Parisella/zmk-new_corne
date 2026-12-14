@@ -249,6 +249,9 @@ combos:
 - p: [42, 47]
   k: '&pc_swap'
   l: [QWERTY, Numbers, '2', One-handed, Keypad]
+- p: [17, 16, 15, 14]
+  k: '&bt_swap'
+  l: [Numbers]
 - p: [0, 13]
   k: '&pc_desktop'
   l: [QWERTY, Numbers, '2', One-handed, Keypad]
