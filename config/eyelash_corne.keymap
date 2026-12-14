@@ -51,12 +51,12 @@
             layers = <0 1 2 3 4>;
         };
 
-        // Hold Numbers, then chord the physical F+D+S+A keys.
+        // Chord A+S+D+F on QWERTY without holding a thumb key.
         fdsa_bluetooth {
             bindings = <&bt_swap>;
             key-positions = <17 16 15 14>;
             timeout-ms = <65>;
-            layers = <1>;
+            layers = <0>;
         };
 
         // Keyboard-only recovery. No display command or bond clearing.
