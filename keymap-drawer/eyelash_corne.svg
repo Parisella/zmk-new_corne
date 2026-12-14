@@ -523,10 +523,10 @@ rect.held, rect.combo.held {
 <text x="490" y="203" class="combo tap"><tspan style="font-size: 75%">&amp;pc_swap</tspan></text>
 </g>
 <g class="combo combopos-1">
-<path d="M168,93 l65,-1" class="combo"/>
-<path d="M168,93 l-66,10" class="combo"/>
-<rect rx="6" ry="6" x="154" y="80" width="28" height="26" class="combo"/>
-<text x="168" y="93" class="combo tap"><tspan style="font-size: 75%">&amp;bt_swap</tspan></text>
+<path d="M168,154 l-65,5" class="combo"/>
+<path d="M168,154 l65,-5" class="combo"/>
+<rect rx="6" ry="6" x="154" y="141" width="28" height="26" class="combo"/>
+<text x="168" y="154" class="combo tap"><tspan style="font-size: 75%">&amp;bt_swap</tspan></text>
 </g>
 <g class="combo combopos-2">
 <rect rx="6" ry="6" x="14" y="64" width="28" height="26" class="combo"/>

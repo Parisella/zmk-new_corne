@@ -249,7 +249,7 @@ combos:
 - p: [42, 47]
   k: '&pc_swap'
   l: [QWERTY, Numbers, '2', One-handed, Keypad]
-- p: [17, 16, 15, 14]
+- p: [29, 32]
   k: '&bt_swap'
   l: [QWERTY]
 - p: [0, 13]
