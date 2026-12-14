@@ -251,7 +251,7 @@ combos:
   l: [QWERTY, Numbers, '2', One-handed, Keypad]
 - p: [17, 16, 15, 14]
   k: '&bt_swap'
-  l: [Numbers]
+  l: [QWERTY]
 - p: [0, 13]
   k: '&pc_desktop'
   l: [QWERTY, Numbers, '2', One-handed, Keypad]
