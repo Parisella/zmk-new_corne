@@ -51,9 +51,9 @@
             layers = <0 1 2 3 4>;
         };
 
-        // Chord Z+V on QWERTY without holding a thumb key.
+        // Z+V sends F24 to the outgoing host before switching Bluetooth.
         zv_bluetooth {
-            bindings = <&bt_swap>;
+            bindings = <&pc_swap>;
             key-positions = <29 32>;
             timeout-ms = <65>;
             layers = <0>;
