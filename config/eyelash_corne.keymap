@@ -51,6 +51,14 @@
             layers = <0 1 2 3 4>;
         };
 
+        // Hold Numbers, then chord the physical F+D+S+A keys.
+        fdsa_bluetooth {
+            bindings = <&bt_swap>;
+            key-positions = <17 16 15 14>;
+            timeout-ms = <65>;
+            layers = <1>;
+        };
+
         // Keyboard-only recovery. No display command or bond clearing.
         select_desktop {
             bindings = <&pc_desktop>;
@@ -307,6 +315,13 @@
     };
 
     macros {
+        // Two Bluetooth hosts, no F24 or display switch.
+        bt_swap: bt_swap {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_NXT &out OUT_BLE>;
+        };
+
         pc_swap: pc_swap {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
