@@ -51,10 +51,10 @@
             layers = <0 1 2 3 4>;
         };
 
-        // Chord A+S+D+F on QWERTY without holding a thumb key.
-        fdsa_bluetooth {
+        // Chord Z+V on QWERTY without holding a thumb key.
+        zv_bluetooth {
             bindings = <&bt_swap>;
-            key-positions = <17 16 15 14>;
+            key-positions = <29 32>;
             timeout-ms = <65>;
             layers = <0>;
         };
