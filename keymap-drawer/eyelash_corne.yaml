@@ -250,7 +250,7 @@ combos:
   k: '&pc_swap'
   l: [QWERTY, Numbers, '2', One-handed, Keypad]
 - p: [29, 32]
-  k: '&bt_swap'
+  k: '&pc_swap'
   l: [QWERTY]
 - p: [0, 13]
   k: '&pc_desktop'
