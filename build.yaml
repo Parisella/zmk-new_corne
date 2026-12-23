@@ -8,9 +8,9 @@ include:
     #snippet: zmk-usb-logging
   - board: eyelash_corne_left
     shield: nice_view
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
-    artifact-name: eyelash_corne_studio_left
+    snippet: zmk-usb-logging
+    cmake-args: -DCORNE_DIAGNOSTIC=ON -DCONFIG_HWINFO=y -DCONFIG_LOG_MAX_LEVEL=2 -DDTS_EXTRA_CPPFLAGS=-DZMK_BEHAVIORS_KEEP_ALL -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
+    artifact-name: eyelash_corne_studio_left_usb_diagnostic
   - board: eyelash_corne_left
     shield: settings_reset
     #snippet: zmk-usb-logging

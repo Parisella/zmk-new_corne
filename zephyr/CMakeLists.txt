@@ -1,0 +1,7 @@
+if(CORNE_DIAGNOSTIC)
+  if(NOT CONFIG_ZMK_SPLIT_ROLE_CENTRAL OR NOT CONFIG_ZMK_SPLIT_BLE OR NOT CONFIG_ZMK_USB_LOGGING)
+    message(FATAL_ERROR "Expected Corne central with wireless split and USB logging")
+  endif()
+  target_sources(app PRIVATE ${CMAKE_CURRENT_LIST_DIR}/corne_diag.c)
+  zephyr_link_options(-Wl,--wrap=bt_le_adv_start -Wl,--wrap=zmk_usb_hid_send_keyboard_report)
+endif()
