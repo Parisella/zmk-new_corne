@@ -164,7 +164,7 @@
         };
 
         qwerty_function {
-            bindings = <&to 2>;
+            bindings = <&mo 2>;
             key-positions = <15 16>;
             layers = <0>;
         };
