@@ -114,8 +114,8 @@ layers:
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: QWERTY, h: toggle}
   - {t: QWERTY, h: toggle}
-  - F5
-  - F6
+  - {t: F5, type: held}
+  - {t: F6, type: held}
   - F7
   - F8
   - {t: '$$mdi:transfer$$', type: trans}
@@ -307,7 +307,7 @@ combos:
   k: $$mdi:keyboard-tab$$
   l: [QWERTY]
 - p: [15, 16]
-  k: {t: '2', h: toggle}
+  k: '2'
   l: [QWERTY]
 - p: [29, 32]
   k: {t: ., s: '>'}
