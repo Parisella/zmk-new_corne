@@ -9,7 +9,7 @@ include:
   - board: eyelash_corne_left
     shield: nice_view
     snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_LOG_MAX_LEVEL=4 -DCONFIG_ZMK_LOG_LEVEL=4
+    cmake-args: -DCONFIG_LOG_MAX_LEVEL=4
     artifact-name: eyelash_corne_studio_left
   - board: eyelash_corne_left
     shield: settings_reset
