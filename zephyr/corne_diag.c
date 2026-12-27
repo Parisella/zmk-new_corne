@@ -40,6 +40,12 @@ ZMK_SUBSCRIPTION(corne_diag, zmk_position_state_changed);
 
 static void heartbeat(struct k_work *work);
 K_WORK_DELAYABLE_DEFINE(corne_tick, heartbeat);
+static void prefer_usb(struct k_work *work);
+K_WORK_DELAYABLE_DEFINE(corne_prefer_usb, prefer_usb);
+static void prefer_usb(struct k_work *work) {
+    int result = zmk_endpoints_select_transport(ZMK_TRANSPORT_USB);
+    LOG_WRN("CORNE prefer_usb result=%d", result);
+}
 static void heartbeat(struct k_work *work) {
     LOG_WRN("CORNE ms=%u reset_rc=%d flags=0x%x ready=%d usb=%d ble=%d local=%d remote=%d sent=%d errors=%d ble_sent=%d ble_errors=%d",
             k_uptime_get_32(), reset_status, reset_flags, zmk_usb_is_hid_ready(),
@@ -53,6 +59,7 @@ static void heartbeat(struct k_work *work) {
 static int diag_start(void) {
     reset_status = hwinfo_get_reset_cause(&reset_flags);
     k_work_schedule(&corne_tick, K_SECONDS(2));
+    k_work_schedule(&corne_prefer_usb, K_SECONDS(5));
     return 0;
 }
 SYS_INIT(diag_start, APPLICATION, 95);
