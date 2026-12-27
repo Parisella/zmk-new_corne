@@ -4,26 +4,27 @@
 #include <zephyr/logging/log.h>
 #include <zmk/endpoints.h>
 #include <zmk/events/position_state_changed.h>
+#include <zmk/ble.h>
+#include <zmk/hog.h>
 #include <zmk/usb.h>
 
 LOG_MODULE_REGISTER(corne_diag, LOG_LEVEL_WRN);
 
-static atomic_t local_events, remote_events, reports, errors, suppressed;
+static atomic_t local_events, remote_events, reports, errors, ble_reports, ble_errors;
 static uint32_t reset_flags;
 static int reset_status;
-
-// Only the central is wrapped. It scans for the other half but never
-// advertises to hosts. No bond or saved transport preference is changed.
-int __wrap_bt_le_adv_start(const struct bt_le_adv_param *param, const struct bt_data *ad,
-                           size_t ad_len, const struct bt_data *sd, size_t sd_len) {
-    atomic_inc(&suppressed);
-    return -ENOTSUP;
-}
 
 int __real_zmk_usb_hid_send_keyboard_report(void);
 int __wrap_zmk_usb_hid_send_keyboard_report(void) {
     int rc = __real_zmk_usb_hid_send_keyboard_report();
     atomic_inc(rc ? &errors : &reports);
+    return rc;
+}
+
+int __real_zmk_hog_send_keyboard_report(struct zmk_hid_keyboard_report_body *body);
+int __wrap_zmk_hog_send_keyboard_report(struct zmk_hid_keyboard_report_body *body) {
+    int rc = __real_zmk_hog_send_keyboard_report(body);
+    atomic_inc(rc ? &ble_errors : &ble_reports);
     return rc;
 }
 
@@ -40,11 +41,12 @@ ZMK_SUBSCRIPTION(corne_diag, zmk_position_state_changed);
 static void heartbeat(struct k_work *work);
 K_WORK_DELAYABLE_DEFINE(corne_tick, heartbeat);
 static void heartbeat(struct k_work *work) {
-    LOG_WRN("CORNE ms=%u reset_rc=%d flags=0x%x ready=%d usb=%d blocked=%d local=%d remote=%d sent=%d errors=%d",
+    LOG_WRN("CORNE ms=%u reset_rc=%d flags=0x%x ready=%d usb=%d ble=%d local=%d remote=%d sent=%d errors=%d ble_sent=%d ble_errors=%d",
             k_uptime_get_32(), reset_status, reset_flags, zmk_usb_is_hid_ready(),
-            zmk_endpoints_selected().transport == ZMK_TRANSPORT_USB, (int)atomic_get(&suppressed),
+            zmk_endpoints_selected().transport == ZMK_TRANSPORT_USB, zmk_ble_active_profile_is_connected(),
             (int)atomic_get(&local_events), (int)atomic_get(&remote_events),
-            (int)atomic_get(&reports), (int)atomic_get(&errors));
+            (int)atomic_get(&reports), (int)atomic_get(&errors),
+            (int)atomic_get(&ble_reports), (int)atomic_get(&ble_errors));
     k_work_reschedule(&corne_tick, K_SECONDS(2));
 }
 
